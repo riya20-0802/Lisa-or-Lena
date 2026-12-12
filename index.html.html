@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lisa or Lena? 🎀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Mali:wght@600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        
+        <section class="screen landing-screen" id="landingScreen">
+            <div class="landing-card">
+                <span class="ribbon-badge">🎀 Aesthetic Choice Game 🎀</span>
+                <h1 class="main-title">LISA OR LENA?</h1>
+                <p class="landing-subtitle">Pick your favorite aesthetic pictures across 9 rounds!</p>
+                <button class="start-btn" onclick="startGame()">Start Game ✨</button>
+            </div>
+        </section>
+
+        <section class="screen game-screen hidden" id="gameScreen">
+            <header class="top-header">
+                <h1>LISA OR LENA</h1>
+                <p id="roundIndicator" class="round-counter">Round 1 of 9</p>
+            </header>
+
+            <div class="cards-container">
+
+                <div class="choice-wrapper" onclick="handleChoice('Lisa')">
+                    <div class="photo-frame">
+                        <img id="imgLisa" src="lisa1.jpg" alt="Lisa Choice">
+                    </div>
+                    <div class="name-tag lisa-tag">LISA</div>
+                </div>
+
+                <div class="floating-or">OR</div>
+
+                <div class="choice-wrapper" onclick="handleChoice('Lena')">
+                    <div class="photo-frame">
+                        <img id="imgLena" src="lena1.jpg" alt="Lena Choice">
+                    </div>
+                    <div class="name-tag lena-tag">LENA</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="screen results-screen hidden" id="resultsScreen">
+            <div class="results-card">
+                <div class="results-icon">🎀</div>
+                <h2>YOUR AESTHETIC RESULTS</h2>
+
+                <div class="score-pills">
+                    <div class="score-pill">
+                        <span class="pill-label">LISA PICKS</span>
+                        <span class="pill-count" id="lisaCount">0</span>
+                    </div>
+                    <div class="score-pill">
+                        <span class="pill-label">LENA PICKS</span>
+                        <span class="pill-count" id="lenaCount">0</span>
+                    </div>
+                </div>
+
+                <div class="result-message-box" id="resultNarrative"></div>
+
+                <button class="restart-btn" onclick="restartGame()">Play Again 🔄</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

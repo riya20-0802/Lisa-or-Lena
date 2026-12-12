@@ -1,0 +1,314 @@
+:root {
+    --primary-pink: #ffb6c1;
+    --dark-pink: #ff69b4;
+    --accent-rose: #e65c83;
+    --border-pink: #ffd1dc;
+    --card-shadow: rgba(255, 182, 193, 0.45);
+    --text-color: #5c3a4d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url('pretty_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.screen {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.landing-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid var(--border-pink);
+    border-radius: 35px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 15px 35px var(--card-shadow);
+    max-width: 500px;
+    width: 100%;
+}
+
+.ribbon-badge {
+    background: #ffe4e1;
+    color: var(--accent-rose);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: 1px solid var(--border-pink);
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.main-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.4rem;
+    color: var(--dark-pink);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--border-pink);
+    letter-spacing: 1.5px;
+}
+
+.landing-subtitle {
+    font-size: 1.05rem;
+    color: #7a5869;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.start-btn {
+    background: var(--dark-pink);
+    color: #ffffff;
+    border: none;
+    padding: 14px 42px;
+    border-radius: 25px;
+    font-family: 'Mali', cursive;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 105, 180, 0.4);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent-rose);
+}
+
+.game-screen {
+    gap: 20px;
+}
+
+.top-header {
+    text-align: center;
+}
+
+.top-header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: var(--dark-pink);
+    text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--border-pink);
+    letter-spacing: 2px;
+}
+
+.round-counter {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-rose);
+    margin-top: 4px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    position: relative;
+    width: 100%;
+}
+
+.choice-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.choice-wrapper:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.photo-frame {
+    width: 360px;
+    height: 460px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 8px solid #ffffff;
+    outline: 4px solid var(--border-pink);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px var(--card-shadow);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.choice-wrapper:hover .photo-frame img {
+    transform: scale(1.04);
+}
+
+.name-tag {
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid var(--border-pink);
+    padding: 8px 36px;
+    border-radius: 20px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--dark-pink);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.floating-or {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border: 4px solid var(--dark-pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    color: var(--dark-pink);
+    box-shadow: 0 6px 18px rgba(255, 105, 180, 0.4);
+    pointer-events: none;
+}
+
+.results-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 4px solid var(--border-pink);
+    border-radius: 35px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 35px var(--card-shadow);
+    max-width: 520px;
+    width: 100%;
+}
+
+.results-icon {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.results-card h2 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--dark-pink);
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.score-pills {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.score-pill {
+    flex: 1;
+    background: #fff5f8;
+    border: 2px solid var(--border-pink);
+    padding: 12px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pill-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #8c5d75;
+}
+
+.pill-count {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--dark-pink);
+}
+
+.result-message-box {
+    background: #fff8f9;
+    border: 2px dashed var(--border-pink);
+    padding: 18px;
+    border-radius: 18px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.restart-btn {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 12px 34px;
+    border-radius: 20px;
+    font-family: 'Mali', cursive;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 105, 180, 0.4);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.restart-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent-rose);
+}
+
+@media (max-width: 860px) {
+    .cards-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .photo-frame {
+        width: 280px;
+        height: 350px;
+    }
+
+    .floating-or {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: -10px 0;
+    }
+}
